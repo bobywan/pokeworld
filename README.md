@@ -13,7 +13,7 @@ Pokédex complet de la région de Kanto (151 Pokémon), construit avec React + T
 
 ## Stack
 
-- [Vite](https://vitejs.dev/) + [React](https://react.dev/) + TypeScript
+- [Next.js](https://nextjs.org/) + [React](https://react.dev/) + TypeScript
 - [Tailwind CSS](https://tailwindcss.com/)
 - [PokéAPI](https://pokeapi.co/) pour les données
 - [Vercel](https://vercel.com/) pour l'hébergement
@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Ouvre [http://localhost:5173](http://localhost:5173)
+Ouvre [http://localhost:3000](http://localhost:3000)
 
 ## Déploiement
 

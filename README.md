@@ -35,11 +35,11 @@ Le déploiement est automatique via GitHub Actions : chaque push sur `master` d�
 
 Aller dans **Settings → Secrets and variables → Actions** du repo et ajouter :
 
-| Secret | Comment l'obtenir |
-|---|---|
-| `VERCEL_TOKEN` | [vercel.com/account/tokens](https://vercel.com/account/tokens) |
-| `VERCEL_ORG_ID` | Lancer `vercel link` → fichier `.vercel/project.json` |
-| `VERCEL_PROJECT_ID` | Lancer `vercel link` → fichier `.vercel/project.json` |
+| Secret              | Comment l'obtenir                                              |
+| ------------------- | -------------------------------------------------------------- |
+| `VERCEL_TOKEN`      | [vercel.com/account/tokens](https://vercel.com/account/tokens) |
+| `VERCEL_ORG_ID`     | Lancer `vercel link` → fichier `.vercel/project.json`          |
+| `VERCEL_PROJECT_ID` | Lancer `vercel link` → fichier `.vercel/project.json`          |
 
 ```bash
 # Installer le CLI Vercel

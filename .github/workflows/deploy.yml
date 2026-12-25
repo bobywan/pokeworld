@@ -1,4 +1,4 @@
-name: Deploy to Vercel
+name: Build et release
 
 on:
   push:
@@ -6,35 +6,6 @@ on:
       - main
 
 jobs:
-  deploy:
-    name: Deploy
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Deploy to Vercel
-        uses: amondnet/vercel-action@v25
-        with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-args: "--prod"
-          working-directory: ./
-
   # Tags vX.Y.Z and GitHub releases from the commit types merged into main (scripts/release.mjs).
   # Après le job build, dans le même workflow (regles/node.md, règle 4).
   # Vérifie que le site se construit, sans attendre le déploiement (Vercel déploie aussi via son intégration GitHub).

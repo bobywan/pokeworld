@@ -10,5 +10,5 @@ export default async function Home({ searchParams }: Props) {
   const { region: slug } = await searchParams;
   const region = getRegion(slug) ?? REGIONS[0];
   const pokemon = await fetchRegionPokemon(region);
-  return <PokedexClient key={region.slug} pokemon={pokemon} region={region} />;
+  return <PokedexClient pokemon={pokemon} region={region} />;
 }

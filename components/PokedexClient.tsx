@@ -19,6 +19,13 @@ export function PokedexClient({ pokemon, region }: Props) {
   const [search, setSearch] = useState("");
   const [activeTypes, setActiveTypes] = useState<Set<string>>(new Set());
   const [helpOpen, setHelpOpen] = useState(false);
+  // Réinitialise recherche et filtres au changement de région, sans remonter le sélecteur (focus conservé)
+  const [shownSlug, setShownSlug] = useState(region.slug);
+  if (shownSlug !== region.slug) {
+    setShownSlug(region.slug);
+    setSearch("");
+    setActiveTypes(new Set());
+  }
 
   const toggleType = (type: string) => {
     setActiveTypes((prev) => {

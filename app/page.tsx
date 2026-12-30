@@ -1,7 +1,14 @@
 import { PokedexClient } from "@/components/PokedexClient";
-import { fetchAllKantoPokemon } from "@/lib/api";
+import { fetchRegionPokemon } from "@/lib/api";
+import { getRegion, REGIONS } from "@/lib/constants";
 
-export default async function Home() {
-  const pokemon = await fetchAllKantoPokemon();
-  return <PokedexClient pokemon={pokemon} />;
+type Props = {
+  searchParams: Promise<{ region?: string }>;
+};
+
+export default async function Home({ searchParams }: Props) {
+  const { region: slug } = await searchParams;
+  const region = getRegion(slug) ?? REGIONS[0];
+  const pokemon = await fetchRegionPokemon(region);
+  return <PokedexClient pokemon={pokemon} region={region} />;
 }

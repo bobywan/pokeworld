@@ -1,4 +1,4 @@
-import { COLOR_FR, GEN6_TYPES_TO_REMOVE, HABITAT_FR, KANTO_COUNT, STAT_FR } from "@/lib/constants";
+import { COLOR_FR, HABITAT_FR, type Region, STAT_FR, TYPE_INTRODUCED } from "@/lib/constants";
 import type { PokemonData, RawPokemon, RawSpecies } from "@/types/pokemon";
 
 const BASE = "https://pokeapi.co/api/v2";
@@ -25,23 +25,29 @@ function getFrName(species: RawSpecies): string {
   return fr?.name ?? species.names[0]?.name ?? "";
 }
 
-function getEvolutionStage(speciesId: number, speciesMap: Map<number, RawSpecies>): 1 | 2 | 3 {
-  const species = speciesMap.get(speciesId);
-  if (!species?.evolves_from_species) return 1;
-  const parentId = getIdFromUrl(species.evolves_from_species.url);
-  const parent = speciesMap.get(parentId);
-  if (!parent?.evolves_from_species) return 2;
-  return 3;
+// Remonte la chaîne d'évolution jusqu'à la base, même si le parent est dans une autre région
+async function getEvolutionStage(species: RawSpecies): Promise<1 | 2 | 3> {
+  let stage = 1;
+  let current = species;
+  while (current.evolves_from_species) {
+    stage++;
+    current = await fetchSpecies(getIdFromUrl(current.evolves_from_species.url));
+  }
+  return stage as 1 | 2 | 3;
 }
 
-function filterGen1Types(types: string[]): string[] {
-  return types.filter(
-    (t) => !GEN6_TYPES_TO_REMOVE.includes(t as (typeof GEN6_TYPES_TO_REMOVE)[number]),
-  );
+// Avant la génération 6, les types étaient ceux de `past_types` (ex. Togetic : Normal/Vol, puis Fée/Vol)
+function typesForRegion(p: RawPokemon, gen: number): string[] {
+  const sorted = (types: { slot: number; type: { name: string } }[]) =>
+    types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
+  const past = p.past_types.find((e) => e.generation.name === "generation-v");
+  const types = gen < 6 && past ? sorted(past.types) : sorted(p.types);
+  // Un type introduit après la génération de la région est retiré (ex. Fée hors génération 6+)
+  return types.filter((t) => (TYPE_INTRODUCED[t] ?? 1) <= gen);
 }
 
-export async function fetchAllKantoPokemon(): Promise<PokemonData[]> {
-  const ids = Array.from({ length: KANTO_COUNT }, (_, i) => i + 1);
+export async function fetchRegionPokemon(region: Region): Promise<PokemonData[]> {
+  const ids = Array.from({ length: region.end - region.start + 1 }, (_, i) => region.start + i);
 
   const BATCH = 20;
   const pokemonResults: RawPokemon[] = [];
@@ -57,34 +63,33 @@ export async function fetchAllKantoPokemon(): Promise<PokemonData[]> {
     speciesResults.push(...sBatch);
   }
 
-  const speciesMap = new Map<number, RawSpecies>();
-  for (const s of speciesResults) {
-    speciesMap.set(s.id, s);
-  }
+  return Promise.all(
+    pokemonResults.map(async (p, i) => {
+      const species = speciesResults[i];
+      if (!species) throw new Error(`Espèce manquante pour le Pokémon #${p.id}`);
 
-  return pokemonResults.map((p, i) => {
-    const species = speciesResults[i];
-    if (!species) throw new Error(`Espèce manquante pour le Pokémon #${p.id}`);
+      const types = typesForRegion(p, region.gen);
 
-    const rawTypes = p.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
-    const gen1Types = filterGen1Types(rawTypes);
-
-    return {
-      id: p.id,
-      name: getFrName(species),
-      frName: getFrName(species),
-      height: p.height,
-      weight: p.weight,
-      types: gen1Types.length > 0 ? gen1Types : rawTypes,
-      stats: p.stats.map((s) => ({
-        name: STAT_FR[s.stat.name] ?? s.stat.name,
-        rawName: s.stat.name,
-        value: s.base_stat,
-      })),
-      sprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png`,
-      habitat: species.habitat ? (HABITAT_FR[species.habitat.name] ?? species.habitat.name) : null,
-      color: COLOR_FR[species.color.name] ?? species.color.name,
-      stage: getEvolutionStage(species.id, speciesMap),
-    };
-  });
+      return {
+        id: p.id,
+        name: getFrName(species),
+        frName: getFrName(species),
+        height: p.height,
+        weight: p.weight,
+        // Un Pokémon qui n'avait que le type Fée était Normal avant la génération 6
+        types: types.length > 0 ? types : ["normal"],
+        stats: p.stats.map((s) => ({
+          name: STAT_FR[s.stat.name] ?? s.stat.name,
+          rawName: s.stat.name,
+          value: s.base_stat,
+        })),
+        sprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png`,
+        habitat: species.habitat
+          ? (HABITAT_FR[species.habitat.name] ?? species.habitat.name)
+          : null,
+        color: COLOR_FR[species.color.name] ?? species.color.name,
+        stage: await getEvolutionStage(species),
+      };
+    }),
+  );
 }

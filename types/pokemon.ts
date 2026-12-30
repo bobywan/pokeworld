@@ -17,6 +17,7 @@ export interface RawPokemon {
   name: string;
   height: number;
   weight: number;
+  past_types: { generation: { name: string }; types: { slot: number; type: { name: string } }[] }[];
   types: { slot: number; type: { name: string; url: string } }[];
   stats: { base_stat: number; stat: { name: string } }[];
   sprites: {

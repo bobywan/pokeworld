@@ -1,15 +1,16 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { GEN1_TYPES, TYPE_COLORS, TYPE_FR } from "@/lib/constants";
+import { TYPE_COLORS, TYPE_FR } from "@/lib/constants";
 
 type TypeFiltersProps = {
+  types: readonly string[];
   activeTypes: Set<string>;
   onToggle: (type: string) => void;
   onClear: () => void;
 };
 
-export function TypeFilters({ activeTypes, onToggle, onClear }: TypeFiltersProps) {
+export function TypeFilters({ types, activeTypes, onToggle, onClear }: TypeFiltersProps) {
   const hasActive = activeTypes.size > 0;
 
   return (
@@ -38,7 +39,7 @@ export function TypeFilters({ activeTypes, onToggle, onClear }: TypeFiltersProps
           <div className="mx-0.5 my-1 w-px shrink-0 bg-surface-border" />
 
           {/* Types */}
-          {GEN1_TYPES.map((type) => {
+          {types.map((type) => {
             const isActive = activeTypes.has(type);
             const color = TYPE_COLORS[type] ?? "#9FA19F";
 

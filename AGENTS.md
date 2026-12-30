@@ -1,6 +1,6 @@
 # Pokeworld
 
-Pokédex des 151 Pokémon de Kanto (Rouge et Bleu), interface en français, données de PokéAPI, hébergé sur Vercel.
+Pokédex des 1025 Pokémon, par région (une région par génération, de Kanto à Paldea), interface en français, données de PokéAPI, hébergé sur Vercel.
 
 ## Stack
 
@@ -8,7 +8,7 @@ Next.js (App Router), React, TypeScript strict, Tailwind CSS v4, Biome. Versions
 
 ## Règles propres au projet
 
-- Données Pokémon fidèles à la génération 1 : voir [docs/donnees-pokemon-gen1.md](docs/donnees-pokemon-gen1.md) avant de toucher aux types, filtres, noms ou évolutions.
+- Données Pokémon par génération : voir [docs/donnees-pokemon.md](docs/donnees-pokemon.md) avant de toucher aux régions, types, filtres, noms ou évolutions.
 - Style : voir [docs/design-system.md](docs/design-system.md) avant de toucher aux classes Tailwind ou aux couleurs.
 - Interface entièrement en français, mobile-first.
 - Server Components par défaut : le fetch se fait côté serveur avec `next: { revalidate: 86400 }`. Pas de `useEffect` + `fetch`. `"use client"` seulement si nécessaire.

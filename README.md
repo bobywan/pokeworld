@@ -1,10 +1,10 @@
 # Le Pokédex de Boby & Fils
 
-Pokédex complet de la région de Kanto (151 Pokémon), construit avec React + TypeScript et déployé sur Vercel.
+Pokédex complet des 1025 Pokémon, région par région (de Kanto à Paldea), construit avec React + TypeScript et déployé sur Vercel.
 
 ## Fonctionnalités
 
-- **151 Pokémon** Kanto avec images officielles (PokéAPI)
+- **9 régions** (une par génération) avec images officielles (PokéAPI)
 - Chaque carte affiche : nom (FR), types, habitat, couleur, stade d'évolution, hauteur, poids, et les 6 stats
 - Recherche par nom ou numéro
 - Filtrage par type (18 types)

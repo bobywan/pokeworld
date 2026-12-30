@@ -3,16 +3,19 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { PokemonCard } from "@/components/PokemonCard";
+import { RegionNav } from "@/components/RegionNav";
 import { SearchHelpModal } from "@/components/SearchHelpModal";
 import { TypeFilters } from "@/components/TypeFilters";
+import { type Region, typesForGen } from "@/lib/constants";
 import { getSearchHint, matchesPokemon } from "@/lib/search";
 import type { PokemonData } from "@/types/pokemon";
 
 type Props = {
   pokemon: PokemonData[];
+  region: Region;
 };
 
-export function PokedexClient({ pokemon }: Props) {
+export function PokedexClient({ pokemon, region }: Props) {
   const [search, setSearch] = useState("");
   const [activeTypes, setActiveTypes] = useState<Set<string>>(new Set());
   const [helpOpen, setHelpOpen] = useState(false);
@@ -64,7 +67,9 @@ export function PokedexClient({ pokemon }: Props) {
                 <h1 className="truncate text-base font-bold text-text-primary sm:text-lg">
                   Le Pokédex de Boby &amp; Fils
                 </h1>
-                <p className="text-[10px] text-text-muted">Kanto — Gen 1</p>
+                <p className="text-[10px] text-text-muted">
+                  {region.name} — Gen {region.gen}
+                </p>
               </div>
             </div>
 
@@ -78,6 +83,10 @@ export function PokedexClient({ pokemon }: Props) {
                 <span className="xs:hidden">🖨️</span>
               </button>
             </div>
+          </div>
+
+          <div className="mt-2.5">
+            <RegionNav current={region} />
           </div>
 
           {/* Barre de recherche */}
@@ -104,7 +113,12 @@ export function PokedexClient({ pokemon }: Props) {
             )}
           </div>
 
-          <TypeFilters activeTypes={activeTypes} onToggle={toggleType} onClear={clearTypes} />
+          <TypeFilters
+            types={typesForGen(region.gen)}
+            activeTypes={activeTypes}
+            onToggle={toggleType}
+            onClear={clearTypes}
+          />
         </div>
       </header>
 

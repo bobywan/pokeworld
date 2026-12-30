@@ -18,7 +18,7 @@ const pressStart2P = Press_Start_2P({
 export const metadata: Metadata = {
   title: "Le Pokédex de Boby & Fils",
   description:
-    "Pokédex complet des 151 Pokémon de la région de Kanto (Rouge & Bleu). Recherche avancée, filtres par type, stats et infos détaillées.",
+    "Pokédex complet des 1025 Pokémon, région par région, de Kanto à Paldea. Recherche avancée, filtres par type, stats et infos détaillées.",
   appleWebApp: {
     capable: true,
     title: "Pokédex Kanto",

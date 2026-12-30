@@ -10,7 +10,7 @@ Règles métier pour les données affichées, région par région.
 
 ## Types
 
-- Le type Fée n'existe qu'à partir de la génération 6 (`TYPE_INTRODUCED`). Dans une région antérieure, il n'est ni affiché ni filtré ; un Pokémon qui n'avait que ce type devient Normal (ex. Mélofée, Rondoudou).
+- Le type Fée n'existe qu'à partir de la génération 6 (`TYPE_INTRODUCED`). Dans une région antérieure, il n'est ni affiché ni filtré. Avant la génération 6, les types d'un Pokémon sont ceux de `past_types` (entrée `generation-v`) quand elle existe : Togetic est Normal/Vol en Johto, Mélofée devient Normal en Kanto.
 - Ténèbres et Acier datent de la génération 2. Ils sont gardés dans toutes les régions par convention des données PokéAPI.
 
 ## Noms et évolutions

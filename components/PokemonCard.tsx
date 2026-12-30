@@ -73,7 +73,8 @@ export function PokemonCard({ pokemon }: PokemonCardProps) {
         </div>
 
         <div className="mb-3 grid grid-cols-2 gap-x-2 gap-y-1 rounded-lg bg-surface-subtle p-2 text-[10px]">
-          <InfoRow label="Habitat" value={pokemon.habitat ?? "Inconnu"} />
+          {/* PokéAPI ne donne pas d'habitat à partir de la génération 4 */}
+          {pokemon.habitat && <InfoRow label="Habitat" value={pokemon.habitat} />}
           <InfoRow label="Couleur" value={pokemon.color} />
           <InfoRow label="Taille" value={`${(pokemon.height / 10).toFixed(1)} m`} />
           <InfoRow label="Poids" value={`${(pokemon.weight / 10).toFixed(1)} kg`} />

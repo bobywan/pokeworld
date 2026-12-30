@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RegionLabel } from "@/components/RegionLabel";
 import { cn } from "@/lib/cn";
 import { REGIONS, type Region } from "@/lib/constants";
 
@@ -28,7 +29,7 @@ export function RegionNav({ current }: Props) {
                     : "bg-surface-muted text-text-secondary hover:bg-surface-border",
                 )}
               >
-                {region.name}
+                <RegionLabel name={region.name} />
               </Link>
             </li>
           );

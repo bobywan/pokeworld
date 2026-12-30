@@ -36,8 +36,13 @@ async function getEvolutionStage(species: RawSpecies): Promise<1 | 2 | 3> {
   return stage as 1 | 2 | 3;
 }
 
-// Un type introduit après la génération de la région est retiré (ex. Fée hors génération 6+)
-function filterTypesForGen(types: string[], gen: number): string[] {
+// Avant la génération 6, les types étaient ceux de `past_types` (ex. Togetic : Normal/Vol, puis Fée/Vol)
+function typesForRegion(p: RawPokemon, gen: number): string[] {
+  const sorted = (types: { slot: number; type: { name: string } }[]) =>
+    types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
+  const past = p.past_types.find((e) => e.generation.name === "generation-v");
+  const types = gen < 6 && past ? sorted(past.types) : sorted(p.types);
+  // Un type introduit après la génération de la région est retiré (ex. Fée hors génération 6+)
   return types.filter((t) => (TYPE_INTRODUCED[t] ?? 1) <= gen);
 }
 
@@ -63,8 +68,7 @@ export async function fetchRegionPokemon(region: Region): Promise<PokemonData[]>
       const species = speciesResults[i];
       if (!species) throw new Error(`Espèce manquante pour le Pokémon #${p.id}`);
 
-      const rawTypes = p.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
-      const genTypes = filterTypesForGen(rawTypes, region.gen);
+      const types = typesForRegion(p, region.gen);
 
       return {
         id: p.id,
@@ -73,7 +77,7 @@ export async function fetchRegionPokemon(region: Region): Promise<PokemonData[]>
         height: p.height,
         weight: p.weight,
         // Un Pokémon qui n'avait que le type Fée était Normal avant la génération 6
-        types: genTypes.length > 0 ? genTypes : ["normal"],
+        types: types.length > 0 ? types : ["normal"],
         stats: p.stats.map((s) => ({
           name: STAT_FR[s.stat.name] ?? s.stat.name,
           rawName: s.stat.name,

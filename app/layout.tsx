@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "Pokédex complet des 1025 Pokémon, région par région, de Kanto à Paldea. Recherche avancée, filtres par type, stats et infos détaillées.",
   appleWebApp: {
     capable: true,
-    title: "Pokédex Kanto",
+    title: "Pokédex",
     statusBarStyle: "default",
   },
   icons: {

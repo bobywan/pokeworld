@@ -10,7 +10,7 @@ export function RegionNav({ current }: Props) {
   return (
     <nav
       aria-label="Régions"
-      className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="-mx-4 overflow-x-auto px-4 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <ul className="flex gap-1.5">
         {REGIONS.map((region) => {
